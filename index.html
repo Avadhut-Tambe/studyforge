@@ -4157,7 +4157,7 @@ Recommend exactly 4 books from the list above that best match the student's prof
 [{"title":"exact book title","reason":"1 sentence why this book is perfect for them"}]
 No extra text, just the JSON array.`;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/claude', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:600, messages:[{role:'user',content:prompt}]})
@@ -4641,7 +4641,7 @@ async function handleChatResponse(userMsg) {
   const sysPrompt = `You are a friendly customer support agent for StudyForge, an engineering bookstore. Keep responses short (2-3 sentences max). Available books: ${Object.keys(COVERS).join(', ')}. If asked about orders, say order status can be checked in "My Orders" page. If asked for book recommendations, suggest relevant books from our catalog. Be warm and helpful.`;
   const messages = chatHistory.slice(-6).map(m=>({role:m.type==='user'?'user':'assistant', content:m.text}));
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages',{
+    const res = await fetch('/api/claude',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:200,system:sysPrompt,messages})
@@ -5032,7 +5032,7 @@ Format: Return exactly 7 day entries (Day 1 to Day 7 of Week 1 as a sample week)
 For each day return: "Day X: [subjects and topics with time allocations]"
 Keep it concise and practical. No extra explanation, just the schedule.`;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/claude', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})
@@ -5813,7 +5813,7 @@ No extra text, just the JSON array.`;
     // Show a helpful message instead of generic error
     results.innerHTML = `<div class="ai-error">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Could not get recommendations.<br><span style="font-size:0.72rem;color:#9ca3af;display:block;margin-top:0.3rem">Check: 1) Apache running in XAMPP &nbsp; 2) api.php in same folder &nbsp; 3) API key set in api.php</span>
+      Could not get recommendations.<br><span style="font-size:0.72rem;color:#9ca3af;display:block;margin-top:0.3rem">Please try again in a moment.</span>
     </div>
     <button class="ai-reset" onclick="resetAi()">← Try again</button>`;
   }
@@ -5849,7 +5849,7 @@ Be concise. No extra explanation.`;
   } catch(e) {
     result.innerHTML = `<div class="sch-result-card">
       <p style="color:#ef4444;font-size:0.85rem;font-weight:600">⚠️ AI Schedule Generator needs a backend proxy.</p>
-      <p style="color:#6b7280;font-size:0.78rem;margin-top:0.4rem">Check: 1) Apache is running in XAMPP &nbsp; 2) api.php is in same folder as this HTML file &nbsp; 3) Your Anthropic API key is set inside api.php</p>
+      <p style="color:#6b7280;font-size:0.78rem;margin-top:0.4rem">Please try again in a moment.</p>
     </div>`;
   }
 };
